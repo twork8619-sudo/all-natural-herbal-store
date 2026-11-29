@@ -1144,6 +1144,21 @@
         }, true);
       })();
     </script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '967237792465129');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=967237792465129&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
   </head>
   <body>
     <div class="announce">FREE Shipping in <span>Pakistan</span> &nbsp;·&nbsp; Cash on Delivery</div>
@@ -2613,6 +2628,7 @@
               "Store": "All Natural Herbal",
               "Order inbox": ORDER_EMAIL
             };
+            (window.fbq && fbq('track', 'Lead', {content_name: 'COD Order'}));
             fetch(ORDER_ENDPOINT, {
               method: "POST",
               headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -4545,11 +4561,11 @@
         }
         bindGalleryThumbs();
 
-        // WhatsApp float (demo — no number wired)
+        // WhatsApp float — store number wired (923376954648)
         var waToast = document.getElementById("waToast");
         document.getElementById("waBtn").addEventListener("click", function () {
-          waToast.classList.add("show");
-          setTimeout(function () { waToast.classList.remove("show"); }, 3200);
+          (window.fbq && fbq('track', 'Contact'));
+          window.open('https://wa.me/923376954648', '_blank');
         });
 
         // Arriving with #disclaimer in the URL (e.g. an older shared link)
